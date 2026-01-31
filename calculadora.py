@@ -1,52 +1,67 @@
+def painel():
+    print("=" * 30)
+    print("   PAINEL DA CALCULADORA")
+    print("=" * 30)
+    print("1 - Adição")
+    print("2 - Subtração")
+    print("3 - Multiplicação")
+    print("4 - Divisão")
+    print("0 - Sair")
+    print("=" * 30)
+
+
+def pegar_numeros():
+    numeros = []
+    print("Digite os números (digite 'fim' para finalizar):")
+    while True:
+        entrada = input("> ")
+        if entrada.lower() == "fim":
+            break
+        numeros.append(float(entrada))
+    return numeros
+
+
 while True:
-    per = input("Você quer ter acesso à calculadora? ").strip().lower()
-    if per != "sim":
+    acesso = input("Você quer ter acesso à calculadora? ").strip().lower()
+    if acesso != "sim":
         print("Sem problemas!")
         break
 
-    name = input("Qual o seu nome? ")
+    nome = input("Qual o seu nome? ")
     idade = int(input("Qual a sua idade? "))
 
     if idade < 18:
-        print(f"{name}, você é menor de idade, não podemos liberar a calculadora!")
-    else:
-        print(f"{name}, a calculadora foi liberada!!")
+        print(f"{nome}, acesso negado (menor de idade).")
+        continue
 
-        conta = input(
-            "Qual conta você quer fazer?\n"
-            "A = Adição\n"
-            "B = Subtração\n"
-            "C = Multiplicação\n"
-            "D = Divisão\n"
-        ).upper()
+    while True:
+        painel()
+        escolha = input("Escolha uma opção: ")
 
-        numeros = []
-        print("Digite os números (digite 'fim' para finalizar):")
+        if escolha == "0":
+            print("Saindo do painel...")
+            break
 
-        while True:
-            entrada = input("> ")
-            if entrada.lower() == "fim":
-                break
-            numeros.append(float(entrada))
+        numeros = pegar_numeros()
 
         if len(numeros) < 2:
             print("Digite pelo menos dois números!")
             continue
 
-        if conta == "A":
+        if escolha == "1":
             resultado = sum(numeros)
 
-        elif conta == "B":
+        elif escolha == "2":
             resultado = numeros[0]
             for n in numeros[1:]:
                 resultado -= n
 
-        elif conta == "C":
+        elif escolha == "3":
             resultado = 1
             for n in numeros:
                 resultado *= n
 
-        elif conta == "D":
+        elif escolha == "4":
             resultado = numeros[0]
             for n in numeros[1:]:
                 if n == 0:
@@ -54,16 +69,16 @@ while True:
                     break
                 resultado /= n
             else:
-                print(f"{name}, o resultado é: {resultado}")
+                print(f"Resultado: {resultado}")
                 continue
 
         else:
             print("Opção inválida!")
             continue
 
-        print(f"{name}, o resultado é: {resultado}")
+        print(f"Resultado: {resultado}")
 
-    voltar = input("Deseja voltar para a calculadora? (sim/não) ").strip().lower()
+    voltar = input("Deseja voltar ao início? (sim/não) ").strip().lower()
     if voltar != "sim":
         print("Programa encerrado 👋")
         break
