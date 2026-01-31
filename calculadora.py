@@ -1,84 +1,96 @@
-def painel():
-    print("=" * 30)
-    print("   PAINEL DA CALCULADORA")
-    print("=" * 30)
-    print("1 - Adição")
-    print("2 - Subtração")
-    print("3 - Multiplicação")
-    print("4 - Divisão")
-    print("0 - Sair")
-    print("=" * 30)
+import os
+import time
+
+def limpar():
+    os.system("cls" if os.name == "nt" else "clear")
+
+
+def painel_animado():
+    painel = [
+        "╔════════════════════════════╗",
+        "║     PAINEL DA CALCULADORA   ║",
+        "╠════════════════════════════╣",
+        "║ 1 - Adição                 ║",
+        "║ 2 - Subtração              ║",
+        "║ 3 - Multiplicação          ║",
+        "║ 4 - Divisão                ║",
+        "║ 0 - Sair                   ║",
+        "╚════════════════════════════╝",
+    ]
+
+    for pos in range(-30, 1):
+        limpar()
+        for linha in painel:
+            print(" " * max(pos, 0) + linha)
+        time.sleep(0.03)
 
 
 def pegar_numeros():
-    numeros = []
-    print("Digite os números (digite 'fim' para finalizar):")
+    nums = []
+    print("\nDigite os números (digite 'fim' para finalizar):")
     while True:
         entrada = input("> ")
         if entrada.lower() == "fim":
             break
-        numeros.append(float(entrada))
-    return numeros
+        nums.append(float(entrada))
+    return nums
 
 
 while True:
-    acesso = input("Você quer ter acesso à calculadora? ").strip().lower()
+    acesso = input("Você quer acessar a calculadora? (sim/não) ").lower()
     if acesso != "sim":
-        print("Sem problemas!")
+        print("Até mais 👋")
         break
 
-    nome = input("Qual o seu nome? ")
-    idade = int(input("Qual a sua idade? "))
+    nome = input("Seu nome: ")
+    idade = int(input("Sua idade: "))
 
     if idade < 18:
-        print(f"{nome}, acesso negado (menor de idade).")
+        print("Acesso negado ❌")
         continue
 
-    while True:
-        painel()
-        escolha = input("Escolha uma opção: ")
+    painel_animado()
+    opcao = input("\nEscolha uma opção: ")
 
-        if escolha == "0":
-            print("Saindo do painel...")
-            break
+    if opcao == "0":
+        continue
 
-        numeros = pegar_numeros()
+    numeros = pegar_numeros()
 
-        if len(numeros) < 2:
-            print("Digite pelo menos dois números!")
-            continue
+    if len(numeros) < 2:
+        print("Digite pelo menos 2 números.")
+        continue
 
-        if escolha == "1":
-            resultado = sum(numeros)
+    if opcao == "1":
+        resultado = sum(numeros)
 
-        elif escolha == "2":
-            resultado = numeros[0]
-            for n in numeros[1:]:
-                resultado -= n
+    elif opcao == "2":
+        resultado = numeros[0]
+        for n in numeros[1:]:
+            resultado -= n
 
-        elif escolha == "3":
-            resultado = 1
-            for n in numeros:
-                resultado *= n
+    elif opcao == "3":
+        resultado = 1
+        for n in numeros:
+            resultado *= n
 
-        elif escolha == "4":
-            resultado = numeros[0]
-            for n in numeros[1:]:
-                if n == 0:
-                    print("Erro: divisão por zero!")
-                    break
-                resultado /= n
-            else:
-                print(f"Resultado: {resultado}")
-                continue
-
+    elif opcao == "4":
+        resultado = numeros[0]
+        for n in numeros[1:]:
+            if n == 0:
+                print("Erro: divisão por zero!")
+                break
+            resultado /= n
         else:
-            print("Opção inválida!")
+            print(f"\nResultado: {resultado}")
             continue
+    else:
+        print("Opção inválida.")
+        continue
 
-        print(f"Resultado: {resultado}")
+    print(f"\nResultado: {resultado}")
 
-    voltar = input("Deseja voltar ao início? (sim/não) ").strip().lower()
+    voltar = input("\nDeseja voltar? (sim/não) ").lower()
     if voltar != "sim":
-        print("Programa encerrado 👋")
+        print("Programa encerrado 🚀")
         break
