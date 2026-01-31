@@ -1,96 +1,72 @@
-import os
-import time
+import tkinter as tk
+
+# ---------------- FUNÇÕES ----------------
+def clicar(valor):
+    visor.insert(tk.END, valor)
 
 def limpar():
-    os.system("cls" if os.name == "nt" else "clear")
+    visor.delete(0, tk.END)
 
-
-def painel_animado():
-    painel = [
-        "╔════════════════════════════╗",
-        "║     PAINEL DA CALCULADORA   ║",
-        "╠════════════════════════════╣",
-        "║ 1 - Adição                 ║",
-        "║ 2 - Subtração              ║",
-        "║ 3 - Multiplicação          ║",
-        "║ 4 - Divisão                ║",
-        "║ 0 - Sair                   ║",
-        "╚════════════════════════════╝",
-    ]
-
-    for pos in range(-30, 1):
+def calcular():
+    try:
+        resultado = eval(visor.get())
         limpar()
-        for linha in painel:
-            print(" " * max(pos, 0) + linha)
-        time.sleep(0.03)
+        visor.insert(0, str(resultado))
+    except:
+        limpar()
+        visor.insert(0, "Erro")
 
+# ---------------- JANELA ----------------
+janela = tk.Tk()
+janela.title("Calculadora")
+janela.geometry("300x400")
+janela.resizable(False, False)
 
-def pegar_numeros():
-    nums = []
-    print("\nDigite os números (digite 'fim' para finalizar):")
-    while True:
-        entrada = input("> ")
-        if entrada.lower() == "fim":
-            break
-        nums.append(float(entrada))
-    return nums
+# ---------------- VISOR ----------------
+visor = tk.Entry(
+    janela,
+    font=("Arial", 20),
+    justify="right",
+    bd=10
+)
+visor.pack(fill="x", padx=10, pady=10)
 
+# ---------------- BOTÕES ----------------
+botoes = [
+    ("7", "8", "9", "/"),
+    ("4", "5", "6", "*"),
+    ("1", "2", "3", "-"),
+    ("0", ".", "=", "+")
+]
 
-while True:
-    acesso = input("Você quer acessar a calculadora? (sim/não) ").lower()
-    if acesso != "sim":
-        print("Até mais 👋")
-        break
+frame = tk.Frame(janela)
+frame.pack(expand=True, fill="both")
 
-    nome = input("Seu nome: ")
-    idade = int(input("Sua idade: "))
-
-    if idade < 18:
-        print("Acesso negado ❌")
-        continue
-
-    painel_animado()
-    opcao = input("\nEscolha uma opção: ")
-
-    if opcao == "0":
-        continue
-
-    numeros = pegar_numeros()
-
-    if len(numeros) < 2:
-        print("Digite pelo menos 2 números.")
-        continue
-
-    if opcao == "1":
-        resultado = sum(numeros)
-
-    elif opcao == "2":
-        resultado = numeros[0]
-        for n in numeros[1:]:
-            resultado -= n
-
-    elif opcao == "3":
-        resultado = 1
-        for n in numeros:
-            resultado *= n
-
-    elif opcao == "4":
-        resultado = numeros[0]
-        for n in numeros[1:]:
-            if n == 0:
-                print("Erro: divisão por zero!")
-                break
-            resultado /= n
+for linha in botoes:
+    linha_frame = tk.Frame(frame)
+    linha_frame.pack(expand=True, fill="both")
+    for botao in linha:
+        if botao == "=":
+            b = tk.Button(
+                linha_frame, text=botao,
+                font=("Arial", 18),
+                command=calcular
+            )
         else:
-            print(f"\nResultado: {resultado}")
-            continue
-    else:
-        print("Opção inválida.")
-        continue
+            b = tk.Button(
+                linha_frame, text=botao,
+                font=("Arial", 18),
+                command=lambda x=botao: clicar(x)
+            )
+        b.pack(side="left", expand=True, fill="both")
 
-    print(f"\nResultado: {resultado}")
+# botão limpar
+tk.Button(
+    janela,
+    text="C",
+    font=("Arial", 18),
+    command=limpar
+).pack(fill="x")
 
-    voltar = input("\nDeseja voltar? (sim/não) ").lower()
-    if voltar != "sim":
-        print("Programa encerrado 🚀")
-        break
+# ---------------- EXECUÇÃO ----------------
+janela.mainloop()
